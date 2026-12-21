@@ -1,0 +1,22 @@
+StartupEC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: '{{resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64}}'
+      InstanceType: t3.micro
+      IamInstanceProfile: !Ref StartupInstanceProfile
+      Tags:
+        - Key: Name
+          Value: Startup-Application-Server
+
+Outputs:
+  StartupStorageBucket:
+    Description: Startup Company S3 Storage
+    Value: !Ref StartupS3Bucket
+
+  StartupIAMUsername:
+    Description: Startup Company IAM User
+    Value: !Ref StartupIAMUser
+
+  StartupServerID:
+    Description: Startup Company EC2 Instance
+    Value: !Ref StartupEC2Instance
