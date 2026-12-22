@@ -1,0 +1,1098 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudForge | Explore the Cloud</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080d1b;
+  --panel: #101a30;
+  --text: #f4f7ff;
+  --muted: #9aa9c4;
+  --cyan: #48e2ed;
+  --purple: #a68bff;
+  --border: rgba(148,170,210,.16);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font: inherit;
+}
+
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,13,27,.91);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -.8px;
+}
+
+.logo span {
+  color: var(--cyan);
+}
+
+.logo-mark {
+  display: inline-flex;
+  width: 35px;
+  height: 35px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: linear-gradient(135deg,#36d9e7,#8266ff);
+  color: #07111e;
+  margin-right: 7px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  color: var(--cyan);
+}
+
+.nav-button {
+  padding: 10px 17px;
+  border-radius: 9px;
+  color: #07111e;
+  background: var(--cyan);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0 85px;
+  background:
+    radial-gradient(ellipse at 75% 25%,rgba(104,78,255,.20),transparent 38%),
+    radial-gradient(ellipse at 15% 65%,rgba(38,208,224,.12),transparent 35%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--cyan);
+  background: rgba(72,226,237,.08);
+  border: 1px solid rgba(72,226,237,.2);
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(42px,6vw,68px);
+  line-height: 1.08;
+  letter-spacing: -2.8px;
+  margin: 25px 0 20px;
+}
+
+.gradient-text {
+  background: linear-gradient(100deg,#48e2ed,#9b8aff 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-description {
+  max-width: 550px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.primary-btn, .secondary-btn {
+  display: inline-block;
+  padding: 13px 21px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.primary-btn {
+  background: linear-gradient(110deg,#48e2ed,#8b82ff);
+  color: #08111e;
+}
+
+.secondary-btn {
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: rgba(255,255,255,.035);
+}
+
+.primary-btn:hover, .secondary-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* HERO VISUAL */
+
+.cloud-visual {
+  min-height: 350px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit {
+  width: 290px;
+  height: 290px;
+  border: 1px solid rgba(72,226,237,.23);
+  border-radius: 50%;
+  position: absolute;
+  animation: rotate 24s linear infinite;
+}
+
+.orbit.two {
+  width: 220px;
+  height: 220px;
+  border-color: rgba(166,139,255,.3);
+  animation-direction: reverse;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+.cloud-core {
+  width: 155px;
+  height: 155px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 35px;
+  background: linear-gradient(145deg,#152c4c,#171b3b);
+  border: 1px solid rgba(72,226,237,.35);
+  box-shadow: 0 0 65px rgba(72,226,237,.17);
+  z-index: 1;
+}
+
+.cloud-core .cloud-icon {
+  font-size: 49px;
+}
+
+.cloud-core strong {
+  font-family: 'Space Grotesk';
+  color: var(--cyan);
+  font-size: 17px;
+}
+
+.float-node {
+  position: absolute;
+  padding: 10px 14px;
+  background: #14213a;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 10px 35px rgba(0,0,0,.25);
+}
+
+.node-one { top: 18px; left: 5%; }
+.node-two { right: 0; top: 90px; }
+.node-three { bottom: 30px; left: 5%; }
+.node-four { bottom: 25px; right: 4%; }
+
+/* SECTION */
+
+section.content-section {
+  padding: 75px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-family: 'Space Grotesk';
+  font-size: clamp(28px,4vw,38px);
+  letter-spacing: -1px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin-top: 9px;
+  font-size: 14px;
+}
+
+/* SERVICE SEARCH */
+
+.search-area {
+  max-width: 600px;
+  margin: 0 auto 30px;
+}
+
+.search-area input {
+  width: 100%;
+  padding: 15px 18px;
+  border: 1px solid var(--border);
+  background: #101a30;
+  border-radius: 12px;
+  outline: none;
+  color: white;
+}
+
+.search-area input:focus {
+  border-color: var(--cyan);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
+}
+
+.service-card {
+  padding: 24px;
+  background: linear-gradient(145deg,#111d34,#0d1528);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  transition: .25s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(72,226,237,.5);
+}
+
+.service-icon {
+  width: 49px;
+  height: 49px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(72,226,237,.09);
+  font-size: 25px;
+  margin-bottom: 18px;
+}
+
+.service-card h3 {
+  font-family: 'Space Grotesk';
+  font-size: 19px;
+  margin-bottom: 7px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 63px;
+}
+
+.service-card a {
+  display: inline-block;
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 17px;
+}
+
+.no-results {
+  display: none;
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+}
+
+/* LEARNING PATH */
+
+.learning-section {
+  background: linear-gradient(180deg,rgba(18,29,52,.7),rgba(8,13,27,0));
+}
+
+.path-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.path-card {
+  padding: 27px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #101a30;
+}
+
+.path-number {
+  color: var(--cyan);
+  font-family: 'Space Grotesk';
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.path-card h3 {
+  margin: 12px 0 8px;
+  font-size: 19px;
+}
+
+.path-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.path-card ul {
+  margin: 17px 0 0 18px;
+  color: #c5d1e5;
+  font-size: 13px;
+}
+
+.path-card li {
+  margin-bottom: 6px;
+}
+
+/* PROJECT ZONE */
+
+.project-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  padding: 37px;
+  border-radius: 22px;
+  border: 1px solid rgba(72,226,237,.2);
+  background:
+    radial-gradient(circle at 90% 15%,rgba(125,103,255,.2),transparent 40%),
+    #111b31;
+}
+
+.project-box h2 {
+  font-family: 'Space Grotesk';
+  font-size: 31px;
+  line-height: 1.2;
+  margin: 13px 0;
+}
+
+.project-box p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.project-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.project-item {
+  background: rgba(255,255,255,.045);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 17px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* QUIZ */
+
+.quiz-card {
+  max-width: 720px;
+  margin: auto;
+  padding: 30px;
+  background: #111d34;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.quiz-card h3 {
+  font-size: 19px;
+  margin-bottom: 20px;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 11px;
+}
+
+.quiz-options button {
+  text-align: left;
+  padding: 13px 15px;
+  background: #182640;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.quiz-options button:hover {
+  border-color: var(--cyan);
+}
+
+.quiz-options button:disabled {
+  cursor: default;
+  opacity: .8;
+}
+
+#quiz-result {
+  margin-top: 17px;
+  color: var(--cyan);
+  font-weight: 700;
+  min-height: 25px;
+}
+
+.quiz-next {
+  margin-top: 17px;
+  padding: 10px 17px;
+  border: none;
+  border-radius: 8px;
+  background: var(--cyan);
+  color: #08111e;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* RESOURCES */
+
+.resources {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+
+.resource-card {
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #101a30;
+}
+
+.resource-card h3 {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.resource-card p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 13px;
+}
+
+.resource-card a {
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 35px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer strong {
+  color: var(--cyan);
+}
+
+footer p {
+  margin-top: 7px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cloud-visual {
+    min-height: 310px;
+  }
+
+  .service-grid, .path-grid, .resources {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .project-box {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:600px) {
+  .nav {
+    min-height: 65px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    padding: 70px 0 45px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1.8px;
+  }
+
+  .service-grid, .path-grid, .resources {
+    grid-template-columns: 1fr;
+  }
+
+  .project-box {
+    padding: 23px;
+  }
+
+  .project-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  section.content-section {
+    padding: 55px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+
+    <a href="#" class="logo">
+      <span class="logo-mark">☁</span>Cloud<span>Forge</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#explore">Explore</a>
+      <a href="#learning">Learning Paths</a>
+      <a href="#projects">Projects</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#resources">Resources</a>
+    </nav>
+
+    <a href="#explore" class="nav-button">Start Learning ↗</a>
+
+  </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="container hero-grid">
+
+    <div>
+
+      <span class="eyebrow">✦ YOUR CLOUD JOURNEY STARTS HERE</span>
+
+      <h1>
+        Build Your Future<br>
+        in the <span class="gradient-text">Cloud.</span>
+      </h1>
+
+      <p class="hero-description">
+        Discover cloud technology, explore AWS services,
+        learn practical skills and build projects that
+        take your knowledge beyond the classroom.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#explore" class="primary-btn">
+          Explore Cloud Services →
+        </a>
+
+        <a href="#learning" class="secondary-btn">
+          View Learning Paths
+        </a>
+      </div>
+
+    </div>
+
+    <div class="cloud-visual">
+
+      <div class="orbit"></div>
+      <div class="orbit two"></div>
+
+      <div class="cloud-core">
+        <div class="cloud-icon">☁</div>
+        <strong>CLOUD</strong>
+      </div>
+
+      <div class="float-node node-one">☁ AWS Cloud</div>
+      <div class="float-node node-two">⚡ EC2 Compute</div>
+      <div class="float-node node-three">▣ S3 Storage</div>
+      <div class="float-node node-four">♙ IAM Security</div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPLORE SERVICES -->
+
+<section class="content-section" id="explore">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Explore the Cloud Universe</h2>
+      <p>Understand the technologies powering today's digital world.</p>
+    </div>
+
+    <div class="search-area">
+      <input
+        type="text"
+        id="serviceSearch"
+        placeholder="Search AWS services... EC2, S3, IAM, Lambda"
+        aria-label="Search AWS services"
+      >
+    </div>
+
+    <div class="service-grid" id="serviceGrid">
+
+      <article class="service-card" data-search="ec2 compute virtual server">
+        <div class="service-icon">🖥️</div>
+        <h3>Amazon EC2</h3>
+        <p>Launch and manage virtual servers to run websites and applications in the cloud.</p>
+        <a href="https://aws.amazon.com/ec2/" target="_blank" rel="noopener">Explore EC2 ↗</a>
+      </article>
+
+      <article class="service-card" data-search="s3 storage files objects bucket">
+        <div class="service-icon">🗄️</div>
+        <h3>Amazon S3</h3>
+        <p>Store and retrieve files, images, documents and application data securely.</p>
+        <a href="https://aws.amazon.com/s3/" target="_blank" rel="noopener">Explore S3 ↗</a>
+      </article>
+
+      <article class="service-card" data-search="iam identity access security permissions">
+        <div class="service-icon">🔐</div>
+        <h3>AWS IAM</h3>
+        <p>Manage users, roles and permissions to control access to AWS resources.</p>
+        <a href="https://aws.amazon.com/iam/" target="_blank" rel="noopener">Explore IAM ↗</a>
+      </article>
+
+      <article class="service-card" data-search="cloudfront content delivery cdn">
+        <div class="service-icon">🌐</div>
+        <h3>Amazon CloudFront</h3>
+        <p>Deliver website content to users through a global content delivery network.</p>
+        <a href="https://aws.amazon.com/cloudfront/" target="_blank" rel="noopener">Explore CloudFront ↗</a>
+      </article>
+
+      <article class="service-card" data-search="lambda serverless functions">
+        <div class="service-icon">⚡</div>
+        <h3>AWS Lambda</h3>
+        <p>Run code without managing servers using a serverless computing service.</p>
+        <a href="https://aws.amazon.com/lambda/" target="_blank" rel="noopener">Explore Lambda ↗</a>
+      </article>
+
+      <article class="service-card" data-search="cloudformation automation infrastructure yaml">
+        <div class="service-icon">⚙️</div>
+        <h3>CloudFormation</h3>
+        <p>Define and provision AWS infrastructure using templates and Infrastructure as Code.</p>
+        <a href="https://aws.amazon.com/cloudformation/" target="_blank" rel="noopener">Explore CloudFormation ↗</a>
+      </article>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+      No matching services found. Try another search.
+    </div>
+
+  </div>
+</section>
+
+<!-- LEARNING PATHS -->
+
+<section class="content-section learning-section" id="learning">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Your Cloud Learning Journey</h2>
+      <p>Start with the basics. Build your skills step by step.</p>
+    </div>
+
+    <div class="path-grid">
+
+      <div class="path-card">
+        <span class="path-number">01 / BEGINNER</span>
+        <h3>Cloud Foundations</h3>
+        <p>Understand how cloud computing works and why businesses use it.</p>
+        <ul>
+          <li>Cloud computing basics</li>
+          <li>Public, private and hybrid cloud</li>
+          <li>AWS global infrastructure</li>
+          <li>Core cloud concepts</li>
+        </ul>
+      </div>
+
+      <div class="path-card">
+        <span class="path-number">02 / INTERMEDIATE</span>
+        <h3>AWS Essentials</h3>
+        <p>Explore essential AWS services and their real-world applications.</p>
+        <ul>
+          <li>EC2 and virtual servers</li>
+          <li>S3 and cloud storage</li>
+          <li>IAM and security</li>
+          <li>Networking fundamentals</li>
+        </ul>
+      </div>
+
+      <div class="path-card">
+        <span class="path-number">03 / PRACTICAL</span>
+        <h3>Build & Deploy</h3>
+        <p>Apply your knowledge through practical cloud projects.</p>
+        <ul>
+          <li>Deploy a website</li>
+          <li>Use CloudFormation</li>
+          <li>Understand cloud architecture</li>
+          <li>Document your projects</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECT ZONE -->
+
+<section class="content-section" id="projects">
+  <div class="container">
+
+    <div class="project-box">
+
+      <div>
+        <span class="eyebrow">LEARN BY BUILDING</span>
+
+        <h2>Turn Your Knowledge Into Real Projects.</h2>
+
+        <p>
+          Move beyond theory. Discover practical project
+          ideas and understand how cloud services work
+          together to build real applications.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://aws.amazon.com/getting-started/" target="_blank" rel="noopener" class="primary-btn">
+            Start Building ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="project-list">
+        <div class="project-item">☁ Static Website Hosting</div>
+        <div class="project-item">🖥️ EC2 Web Deployment</div>
+        <div class="project-item">🔐 IAM Access Control</div>
+        <div class="project-item">⚙️ Infrastructure Automation</div>
+        <div class="project-item">🗄️ Cloud Storage</div>
+        <div class="project-item">🌐 Content Delivery</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- QUIZ -->
+
+<section class="content-section" id="quiz">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Test Your Cloud Knowledge</h2>
+      <p>A quick challenge to check what you have learned.</p>
+    </div>
+
+    <div class="quiz-card">
+
+      <h3 id="question">Loading question...</h3>
+
+      <div class="quiz-options" id="options"></div>
+
+      <div id="quiz-result" aria-live="polite"></div>
+
+      <button class="quiz-next" id="nextButton" onclick="nextQuestion()" hidden>
+        Next Question →
+      </button>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- RESOURCES -->
+
+<section class="content-section" id="resources">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Keep Exploring</h2>
+      <p>Learn directly from trusted cloud technology resources.</p>
+    </div>
+
+    <div class="resources">
+
+      <div class="resource-card">
+        <h3>📘 AWS Documentation</h3>
+        <p>Official guides and technical documentation for AWS services.</p>
+        <a href="https://docs.aws.amazon.com/" target="_blank" rel="noopener">Visit Documentation ↗</a>
+      </div>
+
+      <div class="resource-card">
+        <h3>🎓 AWS Skill Builder</h3>
+        <p>Explore digital courses and learning resources from AWS.</p>
+        <a href="https://skillbuilder.aws/" target="_blank" rel="noopener">Start Learning ↗</a>
+      </div>
+
+      <div class="resource-card">
+        <h3>🚀 AWS Getting Started</h3>
+        <p>Find tutorials and practical ways to begin building on AWS.</p>
+        <a href="https://aws.amazon.com/getting-started/" target="_blank" rel="noopener">Explore Tutorials ↗</a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+
+    <div class="logo">
+      <span class="logo-mark">☁</span>Cloud<span>Forge</span>
+    </div>
+
+    <p>Explore. Learn. Build. Grow in the Cloud.</p>
+
+    <p>© 2026 CloudForge. A cloud learning project.</p>
+
+  </div>
+</footer>
+
+<script>
+
+// SERVICE SEARCH
+
+const searchInput = document.getElementById("serviceSearch");
+const serviceCards = document.querySelectorAll(".service-card");
+const noResults = document.getElementById("noResults");
+
+searchInput.addEventListener("input", function () {
+  const query = this.value.toLowerCase().trim();
+  let visibleCount = 0;
+
+  serviceCards.forEach(card => {
+    const content = (
+      card.innerText + " " + card.dataset.search
+    ).toLowerCase();
+
+    const matches = content.includes(query);
+
+    card.style.display = matches ? "" : "none";
+
+    if (matches) visibleCount++;
+  });
+
+  noResults.style.display = visibleCount === 0 ? "block" : "none";
+});
+
+// CLOUD KNOWLEDGE QUIZ
+
+const questions = [
+  {
+    question: "Which AWS service provides virtual servers?",
+    options: ["Amazon S3", "Amazon EC2", "AWS IAM", "CloudFront"],
+    answer: 1,
+    explanation: "Amazon EC2 provides resizable virtual computing capacity."
+  },
+  {
+    question: "Which service is used for object storage?",
+    options: ["Amazon S3", "Amazon EC2", "AWS IAM", "AWS Lambda"],
+    answer: 0,
+    explanation: "Amazon S3 is an object storage service."
+  },
+  {
+    question: "What is the main purpose of AWS IAM?",
+    options: [
+      "Host a website",
+      "Store images",
+      "Manage access and permissions",
+      "Deliver website content"
+    ],
+    answer: 2,
+    explanation: "IAM helps securely manage identities and access to AWS resources."
+  },
+  {
+    question: "Which service helps deliver content globally?",
+    options: ["CloudFormation", "CloudFront", "IAM", "EC2"],
+    answer: 1,
+    explanation: "Amazon CloudFront is AWS's content delivery network."
+  },
+  {
+    question: "What does CloudFormation help you do?",
+    options: [
+      "Edit photos",
+      "Create infrastructure using templates",
+      "Write emails",
+      "Design presentations"
+    ],
+    answer: 1,
+    explanation: "CloudFormation provisions AWS resources using infrastructure templates."
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+  answered = false;
+
+  const q = questions[currentQuestion];
+
+  document.getElementById("question").innerText =
+    (currentQuestion + 1) + ". " + q.question;
+
+  const optionsBox = document.getElementById("options");
+  optionsBox.innerHTML = "";
+
+  q.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.innerText = option;
+    button.addEventListener("click", () => checkAnswer(index));
+    optionsBox.appendChild(button);
+  });
+
+  document.getElementById("quiz-result").innerText = "";
+  document.getElementById("nextButton").hidden = true;
+}
+
+function checkAnswer(selected) {
+  if (answered) return;
+
+  answered = true;
+
+  const q = questions[currentQuestion];
+  const buttons = document.querySelectorAll(".quiz-options button");
+
+  buttons.forEach(button => button.disabled = true);
+
+  if (selected === q.answer) {
+    score++;
+    document.getElementById("quiz-result").innerText =
+      "✓ Correct! " + q.explanation;
+  } else {
+    document.getElementById("quiz-result").innerText =
+      "Not quite. " + q.explanation;
+  }
+
+  const next = document.getElementById("nextButton");
+  next.hidden = false;
+
+  next.innerText =
+    currentQuestion === questions.length - 1
+      ? "See Your Score →"
+      : "Next Question →";
+}
+
+function nextQuestion() {
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    loadQuestion();
+  } else {
+    document.getElementById("question").innerText =
+      "Your Cloud Knowledge Score";
+
+    document.getElementById("options").innerHTML = "";
+
+    document.getElementById("quiz-result").innerText =
+      "You scored " + score + " out of " + questions.length +
+      ". Keep learning and keep building!";
+
+    document.getElementById("nextButton").hidden = false;
+    document.getElementById("nextButton").innerText = "Try Again";
+    document.getElementById("nextButton").onclick = restartQuiz;
+  }
+}
+
+function restartQuiz() {
+  currentQuestion = 0;
+  score = 0;
+  document.getElementById("nextButton").onclick = nextQuestion;
+  loadQuestion();
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
